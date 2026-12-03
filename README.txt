@@ -1,5 +1,11 @@
-CGES notes 1–7 test. Run python -m http.server 8080. Live CGES writes; no real data until tested. CSV UTF-8 Excel-compatible bulk import, not native XLSX. Rows commit separately; duplicate preview is heuristic. Receipt editing/cancellation and scholarship editing remain disabled. Hall number saved in Admit Card. Settings partial. Calendar range 2083 only. No SQL migration required. Do not deploy yet.
+CGES Quick Receipt Delete + Click Fix (based on Notes 22 build)
 
-Note 09: Scholarship online save/remove, zero amounts allowed, no adjusted badge. Requires SQL 19B/19C. Changes saved separately; partial success possible. Browser/live testing required.
+Upload/replace these files in the CGES GitHub repository:
+- app.js
+- online.js
 
-Notes 10 and 15: Fee receipt edit/cancel RPCs; XLSX/CSV import. XLSX first worksheet, literal values only, recent Chrome/Edge required. Use text for phone and BS dates. Import is row-by-row, not atomic. Live testing pending.
+The Quick Receipt Register and Quick Receipt page now bind View/Edit/Delete using explicit click listeners instead of inline onclick attributes.
+Delete removes the receipt from active lists and reports by using the existing accountant-authorized cges_cancel_quick_receipt RPC. It intentionally retains the database row and audit history for accounting safety; this is a reversible/accounting-safe soft delete, not a permanent SQL DELETE.
+
+No new SQL is required. The existing RPC cges_cancel_quick_receipt(TEXT,TEXT) must already be installed and executable by authenticated users.
+After deployment, hard refresh (Ctrl+F5), open Quick Receipt Register, and test Edit and Delete on a test receipt.
